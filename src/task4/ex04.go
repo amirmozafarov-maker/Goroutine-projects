@@ -54,7 +54,6 @@ func (c *Cache[K, V]) Set(key K, value V) {
 	c.addToFront(newItem)
 	c.items[key] = newItem
 
-	// проверяем превышение ёмкости
 	if len(c.items) > c.capacity {
 		c.removeTail()
 	}
@@ -105,7 +104,6 @@ func (c *Cache[K, V]) moveToFront(item *cacheItem[K, V]) {
 		return
 	}
 
-	// удаляем из текущей позиции
 	if item.prev != nil {
 		item.prev.next = item.next
 	}
